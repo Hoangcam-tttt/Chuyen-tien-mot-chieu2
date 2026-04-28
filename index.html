@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ứng dụng Học tập: Chuyển tiền một chiều ra nước ngoài</title>
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #f0f4f8;
+            --accent-color: #ff9800;
+            --text-color: #333;
+            --correct-color: #28a745;
+            --wrong-color: #dc3545;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #0056b3, #003377);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header h1 { margin: 0 0 10px 0; font-size: 28px; }
+        header p { margin: 0; font-size: 16px; opacity: 0.9; }
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #004494;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav button {
+            background: none;
+            border: none;
+            color: white;
+            padding: 15px 40px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        nav button:hover, nav button.active {
+            background-color: var(--accent-color);
+            font-weight: bold;
+        }
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+        }
+        .section { display: none; animation: fadeIn 0.5s; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        h2 {
+            color: var(--primary-color);
+            border-left: 5px solid var(--accent-color);
+            padding-left: 15px;
+            margin-top: 0;
+        }
+        .content-block {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f9fbfd;
+            border-radius: 8px;
+            border: 1px solid #e1e8ed;
+        }
+        .content-block h3 { color: #004494; margin-top: 0; display: flex; align-items: center; gap: 10px;}
+        .content-block img {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+        
+        /* Quiz Styles */
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #fff;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            transition: border-color 0.3s;
+        }
+        .question:hover { border-color: #b0c4de; }
+        .question p { font-weight: bold; margin-top: 0; font-size: 16px; color: #2c3e50; }
+        .options label {
+            display: block;
+            margin-bottom: 12px;
+            cursor: pointer;
+            padding: 10px;
+            background: #f4f7f6;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+        .options label:hover { background: #e2e8f0; }
+        .btn-submit {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+        .btn-submit:hover { background-color: #e68a00; }
+        #result {
+            margin-top: 25px;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .feedback { font-size: 15px; margin-top: 12px; font-weight: 500; }
+        .correct { color: var(--correct-color); background: #d4edda; padding: 5px 10px; border-radius: 4px; display: inline-block;}
+        .wrong { color: var(--wrong-color); background: #f8d7da; padding: 5px 10px; border-radius: 4px; display: inline-block;}
+        .citation { font-size: 0.85em; color: #666; font-style: italic; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Cẩm nang: Chuyển tiền một chiều ra nước ngoài</h1>
+    <p>Dành cho người cư trú là công dân Việt Nam (Áp dụng từ 15/03/2025)</p>
+</header>
+
+<nav>
+    <button class="active" onclick="switchTab('study')" id="tab-study">📖 Học Lý thuyết</button>
+    <button onclick="switchTab('quiz')" id="tab-quiz">📝 Thi Trắc nghiệm</button>
+</nav>
+
+<div class="container">
+    <div id="study" class="section active">
+        <h2>Kiến thức Trọng tâm</h2>
+        
+        <div class="content-block">
+            <h3>1. Sáu (06) Mục đích chuyển tiền được phép</h3>
+            <img src="https://cdn.thuvienphapluat.vn/phap-luat/2022-2/XH/5-8-9.jpg" alt="anh1.png">
+            <p>Người cư trú là công dân Việt Nam được mua, chuyển, mang ngoại tệ ra nước ngoài cho các mục đích sau:</p>
+            <ul>
+                <li>Học tập, chữa bệnh ở nước ngoài.</li>
+                <li>Đi công tác, du lịch, thăm viếng ở nước ngoài.</li>
+                <li>Trả các loại phí, lệ phí cho nước ngoài <span class="citation">.</li>
+                <li>Trợ cấp cho thân nhân đang ở nước ngoài <span class="citation">.</li>
+                <li>Chuyển tiền thừa kế cho người hưởng thừa kế ở nước ngoài.</li>
+                <li>Chuyển tiền trong trường hợp định cư ở nước ngoài.</li>
+            </ul>
+        </div>
+
+        <div class="content-block">
+            <h3>2. Nguồn Ngoại tệ & Hình thức Hồ sơ</h3>
+            <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=800&q=80" alt="anh2.jpg">
+            <ul>
+                <li><strong>Nguồn tiền:</strong> Sử dụng ngoại tệ tự có (tài khoản, tiết kiệm, tự cất giữ) hoặc mua trực tiếp của ngân hàng được phép.</li>
+                <li><strong>Hình thức:</strong> Hồ sơ có thể nộp bằng bản giấy (bản chính, bản sao) hoặc theo phương thức điện tử.</li>
+                <li><strong>Ngôn ngữ:</strong> Được dùng tiếng Việt hoặc tiếng nước ngoài. Nếu là tiếng nước ngoài, ngân hàng có thể yêu cầu bản dịch (có chứng thực/xác nhận) hoặc tự duyệt nếu có khả năng kiểm soát nội dung.</li>
+            </ul>
+        </div>
+
+        <div class="content-block">
+            <h3>3. Giấy tờ & Hạn mức (Đại diện: Du học & Chữa bệnh)</h3>
+            <img src="https://thebank.vn/uploads/2020/09/15/chi-so-GDP.jpg" alt="anh3.jpg">
+            <p><strong>Danh mục hồ sơ cốt lõi:</strong></p>
+            <ul>
+                <li>Giấy tờ tùy thân của người đi học/chữa bệnh hoặc người đại diện/thân nhân.</li>
+                <li>Hộ chiếu Việt Nam hoặc giấy tờ tương đương.</li>
+                <li>Chứng minh mục đích: Visa, Thông báo nhập học/nhập viện, Thẻ cư trú....</li>
+            </ul>
+            <p><strong>Hạn mức chi phí sinh hoạt (Trong 1 năm):</strong></p>
+            <p>Căn cứ theo thông báo của cơ sở nước ngoài. Nếu không có thông báo, ngân hàng quyết định dựa trên nhu cầu hợp lý nhưng <strong>tối đa không vượt quá GDP bình quân đầu người</strong> của quốc gia nơi đến.</p>
+        </div>
+
+        <div class="content-block">
+            <h3>4. Cam kết của Khách hàng</h3>
+            <ul>
+                <li>Đảm bảo tính xác thực, hợp pháp của thông tin và hồ sơ.</li>
+                <li>Không sử dụng một bộ hồ sơ để giao dịch vượt quá số tiền/hạn mức cho phép tại nhiều ngân hàng.</li>
+                <li>Mục đích và nguồn tiền hoàn toàn hợp pháp, không liên quan rửa tiền, tài trợ khủng bố hay lừa đảo.</li>
+            </ul>
+        </div>
+    </div>
+    <div id="quiz" class="section">
+        <h2>Bài kiểm tra Đánh giá Năng lực (10 Câu)</h2>
+        <form id="quizForm">
+            
+            <div class="question" id="q1">
+                <p>Câu 1: Bộ quy tắc này chính thức có hiệu lực từ thời điểm nào?</p>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="A"> A. 07/02/2025</label>
+                    <label><input type="radio" name="q1" value="B"> B. 15/03/2025</label>
+                    <label><input type="radio" name="q1" value="C"> C. 01/01/2026</label>
+                </div>
+                <div class="feedback" id="feedback1"></div>
+            </div>
+
+            <div class="question" id="q2">
+                <p>Câu 2: Hồ sơ chuyển tiền cung cấp cho ngân hàng có thể được thiết lập bằng ngôn ngữ nào?</p>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="A"> A. Bắt buộc 100% bằng tiếng Việt</label>
+                    <label><input type="radio" name="q2" value="B"> B. Chỉ chấp nhận tiếng Anh hoặc tiếng Việt</label>
+                    <label><input type="radio" name="q2" value="C"> C. Tiếng Việt hoặc tiếng nước ngoài</label>
+                </div>
+                <div class="feedback" id="feedback2"></div>
+            </div>
+
+            <div class="question" id="q3">
+                <p>Câu 3: Nếu cơ sở đào tạo nước ngoài KHÔNG có thông báo chi phí sinh hoạt, hạn mức ngoại tệ được phép mua/chuyển trong 1 năm là bao nhiêu?</p>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="A"> A. Không giới hạn</label>
+                    <label><input type="radio" name="q3" value="B"> B. Tối đa không vượt quá GDP bình quân đầu người của quốc gia nơi học tập</label>
+                    <label><input type="radio" name="q3" value="C"> C. Cố định 50.000 USD/năm</label>
+                </div>
+                <div class="feedback" id="feedback3"></div>
+            </div>
+
+            <div class="question" id="q4">
+                <p>Câu 4: Khi chuyển tiền trợ cấp cho thân nhân ở nước ngoài, giấy tờ nào sau đây dùng để chứng minh quan hệ thân nhân?</p>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="A"> A. Giấy khai sinh, Giấy đăng ký kết hôn, Thông tin trên ứng dụng VneID mức độ 2</label>
+                    <label><input type="radio" name="q4" value="B"> B. Sổ hộ khẩu bản giấy (loại cũ)</label>
+                    <label><input type="radio" name="q4" value="C"> C. Hợp đồng lao động</label>
+                </div>
+                <div class="feedback" id="feedback4"></div>
+            </div>
+
+            <div class="question" id="q5">
+                <p>Câu 5: Khách hàng CÓ ĐƯỢC PHÉP dùng 01 bộ hồ sơ để mua/chuyển ngoại tệ vượt quá số tiền quy định tại nhiều ngân hàng khác nhau không?</p>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="A"> A. Được phép nếu có chứng minh thu nhập</label>
+                    <label><input type="radio" name="q5" value="B"> B. Được phép nếu các ngân hàng đó không liên thông dữ liệu</label>
+                    <label><input type="radio" name="q5" value="C"> C. Không được phép (Phải cam kết bằng văn bản)</label>
+                </div>
+                <div class="feedback" id="feedback5"></div>
+            </div>
+
+            <div class="question" id="q6">
+                <p>Câu 6: Nguồn ngoại tệ nào HỢP LỆ để sử dụng cho các mục đích chuyển tiền một chiều ra nước ngoài?</p>
+                <div class="options">
+                    <label><input type="radio" name="q6" value="A"> A. Chỉ ngoại tệ mua từ ngân hàng</label>
+                    <label><input type="radio" name="q6" value="B"> B. Ngoại tệ tự có của cá nhân (tài khoản, tiết kiệm, tự cất giữ) và ngoại tệ mua của ngân hàng</label>
+                    <label><input type="radio" name="q6" value="C"> C. Chỉ ngoại tệ tự cất giữ (tiền mặt)</label>
+                </div>
+                <div class="feedback" id="feedback6"></div>
+            </div>
+
+            <div class="question" id="q7">
+                <p>Câu 7: Trong mục đích chuyển tiền thừa kế ra nước ngoài, hạn mức mua/chuyển ngoại tệ căn cứ vào đâu?</p>
+                <div class="options">
+                    <label><input type="radio" name="q7" value="A"> A. GDP bình quân của nước người đó đang định cư</label>
+                    <label><input type="radio" name="q7" value="B"> B. Giá trị tài sản mà người hưởng thừa kế được hưởng theo quy định pháp luật</label>
+                    <label><input type="radio" name="q7" value="C"> C. Thu nhập hàng tháng của người để lại di sản</label>
+                </div>
+                <div class="feedback" id="feedback7"></div>
+            </div>
+
+            <div class="question" id="q8">
+                <p>Câu 8: Khách hàng mua/chuyển ngoại tệ cho mục đích nào sau đây KHÔNG thuộc phạm vi điều chỉnh của Bộ quy tắc này?</p>
+                <div class="options">
+                    <label><input type="radio" name="q8" value="A"> A. Thanh toán chi phí nhập khẩu lô hàng điện thoại di động</label>
+                    <label><input type="radio" name="q8" value="B"> B. Trợ cấp cho anh ruột đang định cư tại Mỹ</label>
+                    <label><input type="radio" name="q8" value="C"> C. Trả lệ phí xin Visa cho Lãnh sự quán nước ngoài</label>
+                </div>
+                <div class="feedback" id="feedback8"></div>
+            </div>
+
+            <div class="question" id="q9">
+                <p>Câu 9: Đối với hồ sơ bằng tiếng nước ngoài, nếu ngân hàng CÓ THỂ hiểu và kiểm soát toàn bộ nội dung, ngân hàng có quyền gì?</p>
+                <div class="options">
+                    <label><input type="radio" name="q9" value="A"> A. Bắt buộc từ chối giao dịch</label>
+                    <label><input type="radio" name="q9" value="B"> B. Vẫn bắt buộc khách hàng phải đi dịch công chứng</label>
+                    <label><input type="radio" name="q9" value="C"> C. Có thể chủ động quyết định việc thực hiện giao dịch dựa trên bộ hồ sơ đó</label>
+                </div>
+                <div class="feedback" id="feedback9"></div>
+            </div>
+
+            <div class="question" id="q10">
+                <p>Câu 10: Hồ sơ giao dịch theo phương thức điện tử cần đáp ứng yêu cầu gì?</p>
+                <div class="options">
+                    <label><input type="radio" name="q10" value="A"> A. Phải được tiếp nhận từ hệ thống/chương trình của ngân hàng và tuân thủ luật Giao dịch điện tử</label>
+                    <label><input type="radio" name="q10" value="B"> B. Gửi qua tin nhắn Facebook/Zalo cá nhân của nhân viên ngân hàng là đủ</label>
+                    <label><input type="radio" name="q10" value="C"> C. Không được phép nộp hồ sơ điện tử đối với chuyển tiền quốc tế</label>
+                </div>
+                <div class="feedback" id="feedback10"></div>
+            </div>
+
+            <button type="button" class="btn-submit" onclick="checkAnswers()">Hoàn thành & Nộp bài</button>
+            <div id="result"></div>
+        </form>
+    </div>
+    </div>
+
+<script>
+    function switchTab(tabId) {
+        document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+        
+        document.getElementById(tabId).classList.add('active');
+        document.getElementById('tab-' + tabId).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function checkAnswers() {
+        // Đáp án chuẩn theo Bộ quy tắc
+        const answers = {
+            q1: 'B', // 15/03/2025
+            q2: 'C', // Tiếng Việt hoặc tiếng nước ngoài
+            q3: 'B', // Tối đa GDP bình quân
+            q4: 'A', // Khai sinh, Kết hôn, VneID
+            q5: 'C', // Không được phép (vi phạm cam kết)
+            q6: 'B', // Tự có + Mua
+            q7: 'B', // Giá trị di sản thừa kế
+            q8: 'A', // Nhập khẩu không thuộc chuyển tiền 1 chiều
+            q9: 'C', // Ngân hàng chủ động quyết định
+            q10: 'A' // Tiếp nhận qua hệ thống ngân hàng, tuân thủ Luật GDĐT
+        };
+
+        let score = 0;
+        let total = Object.keys(answers).length;
+
+        for (let key in answers) {
+            const selected = document.querySelector(`input[name="${key}"]:checked`);
+            const feedbackEl = document.getElementById(`feedback${key.substring(1)}`);
+            
+            if (selected) {
+                if (selected.value === answers[key]) {
+                    score++;
+                    feedbackEl.innerHTML = `<span class="correct">✔ Chính xác!</span>`;
+                } else {
+                    feedbackEl.innerHTML = `<span class="wrong">✘ Sai rồi. Đáp án đúng là: ${answers[key]}</span>`;
+                }
+            } else {
+                feedbackEl.innerHTML = `<span class="wrong">⚠ Bạn chưa chọn đáp án. Đáp án đúng là: ${answers[key]}</span>`;
+            }
+        }
+
+        const resultEl = document.getElementById('result');
+        let message = "";
+        if (score === 10) message = "🎉 Xuất sắc! Bạn đã nắm vững hoàn toàn Bộ quy tắc.";
+        else if (score >= 7) message = "👍 Rất tốt! Bạn hiểu rõ phần lớn nội dung.";
+        else message = "📚 Hãy đọc lại phần Lý thuyết để nắm chắc hơn nhé!";
+
+        resultEl.innerHTML = `Bạn trả lời đúng <span style="color:var(--primary-color)">${score}/${total}</span> câu.<br><span style="font-size:16px; font-weight:normal; color:#555;">${message}</span>`;
+        resultEl.style.backgroundColor = "#e8f4fd";
+        resultEl.style.border = "2px dashed var(--primary-color)";
+    }
+</script>
+
+</body>
+</html>
